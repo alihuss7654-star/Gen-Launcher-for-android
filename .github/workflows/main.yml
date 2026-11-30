@@ -25,16 +25,15 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Make Gradle executable
-        run: chmod +x gradlew
-
       - name: Build Debug APK
-        run: ./gradlew assembleDebug
+        working-directory: GenLauncherModDL
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: GenLauncher-Android-APK
-          path: '**/build/outputs/apk/debug/*.apk'
+          path: GenLauncherModDL/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
-          
