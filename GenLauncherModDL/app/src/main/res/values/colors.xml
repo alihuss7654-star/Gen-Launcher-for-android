@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Flat backdrop behind the adaptive-icon foreground; matches the white background baked
+         into the supplied artwork so the OS's per-device icon mask (circle/squircle/etc.) never
+         reveals a mismatched edge color around it. -->
+    <color name="ic_launcher_background">#FFFFFF</color>
+</resources>

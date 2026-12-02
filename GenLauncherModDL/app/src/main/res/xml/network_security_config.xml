@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+      Android blocks plain HTTP (cleartext) by default on API 28+; "CLEARTEXT communication to
+      <host> not permitted" is that policy firing, not a connectivity problem.
+
+      The real GenLauncher protocol needs this exception: the desktop client's Minio SDK call
+      (ListObjectsV2 against a mod's S3HostLink) is plain HTTP by upstream default, see the
+      comment on MinioListObjectsClient.listObjects() for why. Only per-file downloads go over
+      HTTPS (a separate, port-less host). Every mod manifest seen so far that uses the S3 backend
+      points at this same self-hosted domain, so the exception is scoped to it alone rather than
+      permitting cleartext for the whole app.
+
+      If a future mod's manifest points its S3HostLink at a different plain-HTTP host, add that
+      domain here too (the symptom will be this exact same error, naming the new host).
+    -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">gen.insave.ovh</domain>
+    </domain-config>
+
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>
