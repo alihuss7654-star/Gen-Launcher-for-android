@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Dark parent so the brief flash before Compose takes over matches the new dark UI instead
-         of a jarring white screen. -->
-    <style name="Theme.GenLauncherModDL" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">#0D0D0D</item>
-    </style>
-</resources>
